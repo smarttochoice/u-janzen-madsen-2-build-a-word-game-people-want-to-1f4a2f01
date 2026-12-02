@@ -117,7 +117,7 @@ function renderWord() {
       tile.className = 'tile filled';
       tile.textContent = game.filled[slotIndex];
     } else {
-      tile.className = 'tile blank';
+      tile.className = 'tile blank' + (slotIndex === game.nextSlot ? ' next' : '');
       tile.textContent = '_';
       tile.setAttribute('aria-label', 'missing vowel');
     }

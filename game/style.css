@@ -66,6 +66,9 @@ button.big:active { transform: translateY(2px); }
   border: 2px solid #3a4568; }
 .tile.blank { background: transparent; border: 2px dashed var(--gold-dim); color: transparent; }
 .tile.blank::after { content: "?"; color: var(--gold-dim); font-size: 26px; }
+/* The blank the next vowel goes into: pulsing gold, so the player always knows where they are. */
+.tile.next { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(242, 201, 76, 0.35); animation: nextpulse 1.2s ease-in-out infinite; }
+@keyframes nextpulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(242, 201, 76, 0.35); } 50% { box-shadow: 0 0 0 6px rgba(242, 201, 76, 0.15); } }
 .tile.filled { background: #123524; border-color: var(--green); color: var(--green); animation: pop 0.18s ease; }
 .tile.filled::after { content: none; }
 .tile.wrong { animation: shake 0.3s ease; border-color: var(--red); }
