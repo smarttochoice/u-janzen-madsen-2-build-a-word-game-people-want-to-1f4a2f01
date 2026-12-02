@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Heist — put the vowels back</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- TITLE -->
+  <section id="screen-title" class="screen">
+    <div class="badge">🕵️ A WORD HEIST</div>
+    <h1>VOWEL<br>HEIST</h1>
+    <p class="tagline">Somebody stole every vowel in the dictionary.<br>Put them back — before the clock runs out.</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>A word appears with its <b>vowels stolen</b> — only consonants remain.</li>
+        <li>Tap the vowel buttons (or press <kbd>A</kbd> <kbd>E</kbd> <kbd>I</kbd> <kbd>O</kbd> <kbd>U</kbd>) to fill the blanks, left to right.</li>
+        <li>Wrong vowel: <b>−2 seconds</b>, streak resets. Right word: points + time bonus.</li>
+        <li>Out of time: lose a life. <b>3 lives, 10 words.</b> Stuck? Hint reveals a vowel for −25 pts.</li>
+      </ol>
+      <p class="twist">The twist: you never see the word — only its skeleton.
+      Your brain has to hear the missing vowels. <span class="example">C_MPUT_R → COMPUTER</span></p>
+    </div>
+    <button id="btn-start" class="big">▶ Start the heist</button>
+    <p class="best">Best score: <span id="best-title">0</span> &nbsp;·&nbsp; 100% offline, no sign-up</p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-item"><span class="label">SCORE</span><span id="hud-score" class="value">0</span></div>
+      <div class="hud-item"><span class="label">ROUND</span><span id="hud-round" class="value">1 / 10</span></div>
+      <div class="hud-item"><span class="label">STREAK</span><span id="hud-streak" class="value">×0</span></div>
+      <div class="hud-item"><span class="label">LIVES</span><span id="hud-lives" class="value">♥♥♥</span></div>
+    </header>
+    <div id="timer-wrap"><div id="timer-bar"></div><span id="timer-text">20s</span></div>
+    <div class="category">Category: <b id="word-category">Animal</b> &nbsp;·&nbsp; <span id="word-length">8 letters</span></div>
+    <div id="word-row" aria-label="word with missing vowels"></div>
+    <div id="feedback" role="status" aria-live="polite"></div>
+    <div id="vowel-row">
+      <button class="vowel" data-vowel="A">A</button>
+      <button class="vowel" data-vowel="E">E</button>
+      <button class="vowel" data-vowel="I">I</button>
+      <button class="vowel" data-vowel="O">O</button>
+      <button class="vowel" data-vowel="U">U</button>
+    </div>
+    <div class="play-actions">
+      <button id="btn-hint" class="small">💡 Hint (−25 pts)</button>
+      <button id="btn-undo" class="small">⌫ Undo vowel</button>
+      <button id="btn-quit" class="small">✕ Quit</button>
+    </div>
+    <p class="keys">Keyboard: A E I O U to fill · Backspace to undo · H for hint</p>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="screen-over" class="screen hidden">
+    <div class="badge">🏁 HEIST COMPLETE</div>
+    <h1 id="over-title">Case closed!</h1>
+    <p class="tagline" id="over-sub">You returned the vowels to their rightful words.</p>
+    <div class="results">
+      <div class="result"><span class="label">FINAL SCORE</span><span id="over-score" class="big-value">0</span></div>
+      <div class="result"><span class="label">WORDS SOLVED</span><span id="over-solved" class="big-value">0 / 10</span></div>
+      <div class="result"><span class="label">BEST STREAK</span><span id="over-streak" class="big-value">×0</span></div>
+      <div class="result"><span class="label">BEST SCORE</span><span id="over-best" class="big-value">0</span></div>
+    </div>
+    <p id="over-verdict" class="verdict"></p>
+    <button id="btn-again" class="big">↻ Play again</button>
+  </section>
+
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+/* Vowel Heist — dark "night heist" theme, gold accents, big readable tiles. */
+:root {
+  --bg: #0d1220;
+  --panel: #171d2e;
+  --panel2: #1f2740;
+  --gold: #f2c94c;
+  --gold-dim: #b8932e;
+  --green: #3ddc84;
+  --red: #ff5a5a;
+  --text: #eef1f5;
+  --muted: #9aa3b5;
+  --tile: #232c44;
+  --tile-consonant: #2c3652;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { display: flex; justify-content: center; }
+#app { width: min(920px, 100%); padding: 24px 20px 40px; }
+.hidden { display: none !important; }
+.screen { text-align: center; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.badge { display: inline-block; background: var(--panel2); border: 1px solid var(--gold-dim);
+  color: var(--gold); border-radius: 999px; padding: 6px 16px; font-size: 14px; letter-spacing: 2px; }
+h1 { font-size: 64px; line-height: 0.95; margin: 18px 0 8px; letter-spacing: 4px; color: var(--gold);
+  text-shadow: 0 0 32px rgba(242, 201, 76, 0.35); }
+.tagline { color: var(--muted); font-size: 18px; margin: 8px 0 20px; }
+
+.howto { background: var(--panel); border: 1px solid #2a3350; border-radius: 14px;
+  padding: 18px 24px; text-align: left; margin: 0 auto 22px; max-width: 640px; }
+.howto h2 { margin: 0 0 10px; font-size: 18px; color: var(--gold); letter-spacing: 1px; }
+.howto ol { margin: 0; padding-left: 22px; line-height: 1.65; font-size: 15px; }
+.howto b { color: var(--gold); }
+.howto kbd { background: var(--tile); border: 1px solid #3a4568; border-bottom-width: 3px;
+  border-radius: 5px; padding: 1px 7px; font-family: inherit; }
+.twist { margin: 14px 0 0; font-size: 14px; color: var(--muted); border-top: 1px solid #2a3350; padding-top: 12px; }
+.example { color: var(--green); font-weight: 700; }
+
+button.big { background: var(--gold); color: #191408; border: none; border-radius: 12px;
+  font-size: 22px; font-weight: 800; padding: 16px 36px; cursor: pointer; letter-spacing: 1px; }
+button.big:hover { filter: brightness(1.1); }
+button.big:active { transform: translateY(2px); }
+.best { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+/* HUD */
+.hud { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin: 6px 0 14px; }
+.hud-item { display: flex; flex-direction: column; }
+.hud-item .label { font-size: 11px; letter-spacing: 2px; color: var(--muted); }
+.hud-item .value { font-size: 26px; font-weight: 800; color: var(--gold); }
+#hud-lives { color: var(--red); letter-spacing: 2px; }
+
+#timer-wrap { position: relative; height: 22px; background: var(--panel); border-radius: 999px;
+  overflow: hidden; margin: 0 auto 18px; max-width: 640px; border: 1px solid #2a3350; }
+#timer-bar { height: 100%; width: 100%; background: var(--green); transition: width 0.2s linear; }
+#timer-bar.low { background: var(--red); }
+#timer-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #0d1220; }
+
+.category { color: var(--muted); font-size: 16px; margin-bottom: 16px; }
+.category b { color: var(--gold); }
+
+#word-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; min-height: 74px; margin-bottom: 14px; }
+.tile { width: 58px; height: 68px; display: flex; align-items: center; justify-content: center;
+  font-size: 36px; font-weight: 800; border-radius: 10px; background: var(--tile-consonant);
+  border: 2px solid #3a4568; }
+.tile.blank { background: transparent; border: 2px dashed var(--gold-dim); color: transparent; }
+.tile.blank::after { content: "?"; color: var(--gold-dim); font-size: 26px; }
+.tile.filled { background: #123524; border-color: var(--green); color: var(--green); animation: pop 0.18s ease; }
+.tile.filled::after { content: none; }
+.tile.wrong { animation: shake 0.3s ease; border-color: var(--red); }
+.tile.done { background: #123524; border-color: var(--green); color: var(--green); }
+@keyframes pop { 0% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+#feedback { min-height: 28px; font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+#feedback.good { color: var(--green); }
+#feedback.bad { color: var(--red); }
+#feedback.info { color: var(--muted); }
+
+#vowel-row { display: flex; justify-content: center; gap: 12px; margin: 8px 0 18px; flex-wrap: wrap; }
+button.vowel { width: 72px; height: 72px; font-size: 34px; font-weight: 800; border-radius: 14px;
+  background: var(--gold); color: #191408; border: none; cursor: pointer;
+  border-bottom: 4px solid var(--gold-dim); }
+button.vowel:hover { filter: brightness(1.12); }
+button.vowel:active { transform: translateY(3px); border-bottom-width: 1px; }
+button.vowel:disabled { opacity: 0.35; cursor: default; transform: none; }
+
+.play-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+button.small { background: var(--panel2); color: var(--text); border: 1px solid #3a4568;
+  border-radius: 9px; padding: 9px 16px; font-size: 14px; cursor: pointer; }
+button.small:hover { border-color: var(--gold); }
+button.small:disabled { opacity: 0.4; cursor: default; }
+.keys { color: var(--muted); font-size: 13px; margin-top: 16px; }
+
+/* Game over */
+.results { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 22px 0; }
+.result { background: var(--panel); border: 1px solid #2a3350; border-radius: 12px;
+  padding: 16px 22px; min-width: 150px; display: flex; flex-direction: column; }
+.result .label { font-size: 11px; letter-spacing: 2px; color: var(--muted); }
+.result .big-value { font-size: 34px; font-weight: 800; color: var(--gold); margin-top: 4px; }
+.verdict { font-size: 17px; color: var(--text); margin: 0 0 22px; }
+
+@media (max-width: 560px) {
+  h1 { font-size: 44px; }
+  .tile { width: 40px; height: 50px; font-size: 26px; }
+  button.vowel { width: 56px; height: 56px; font-size: 26px; }
+}
