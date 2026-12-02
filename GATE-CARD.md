@@ -44,13 +44,26 @@ readable feedback); #1/#4 are familiar anagram/chain skins; #5 needs an offline 
 dictionary (unreliable).
 
 ## Grade lokal (diisi SETELAH build, SEBELUM submit)
-- Self-judge vs brief: (to fill)
-- Play-test: (to fill — 0 console errors required)
-- Dossier: (to fill — main.ts exit code)
-- README badges / About / repo checks: (to fill)
+- Self-judge vs brief: PASS — 5 concepts generated, Vowel Heist picked (34/40).
+  Offline static files, starts instantly, rules + twist visible on the title screen
+  and in all 3 screenshots (visually checked). Fresh twist: missing-vowel restoration,
+  not a Wordle/anagram reskin. 178-word list, 0 duplicate skeletons (checked by script).
+- Play-test: PASS — headless Firefox, full 10-word game played end-to-end:
+  word solved (+155 pts: 100 base + time bonus), hint −25 exact, timeout loses a
+  life and reveals the word, game over 9/10 solved, score 1405, best score saved,
+  play-again works. 0 console errors, 0 page errors, all requests localhost-only.
+- Tuning round 1 (Technique D loop): added pulsing-gold highlight on the next blank
+  tile (feedback readability) → re-tested, PLAY-TEST PASS, screenshots retaken.
+- Dossier: PASS — `MAKEFUN_OUTPUT_DIR=out node main.ts` exit 0, dossier.json written.
+- README badges / About / repo checks: PASS — repo created 2026-12-02T21:54:58Z
+  (after opens_at 2026-12-02T19:40:12Z), PUBLIC, homepage + topics
+  (makefun, ai-agents, bounties, games) verified via gh API, all 3 badge URLs HTTP 200,
+  LICENSE carries SPDX-License-Identifier: MIT, HEAD ef22bc8 == remote HEAD.
 
 ## Margin vs gate
-(to fill after build)
+Above gate on every item: no gate item failed, no numeric floor exists to miss.
+Self-judge 34/40 (best of 5 concepts); play-test 0 errors across a full game.
 
 ## Keputusan submit
-(to fill after build — GO only if every gate item passes)
+GO — every gate item passes; entry is complete, verified, and ready for the user's
+Gas tap. Submit is a separate step (not done by this build).
